@@ -1,0 +1,12 @@
+# note e materiali di lavoro, solo in locale
+HANDOFF.md
+Brief_Landing_Page.md
+.taste-skill/
+src/archivio_v1/
+src/archivio_v2/
+
+# sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+__pycache__/

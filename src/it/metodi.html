@@ -1,0 +1,154 @@
+<!--title: Metodi: ottimizzazione, simulazione e analisi multicriterio per aziende ed enti-->
+<!--desc: Diciotto metodi di ingegneria industriale in quattro famiglie, progettare, simulare, decidere, misurare, ognuno spiegato in una riga con a cosa serve.-->
+  <section class="hero hero--statement" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div>
+        <h1 id="hero-h">Metodi di ingegneria industriale per decidere</h1>
+        <p class="hero__lead">Diciotto metodi in quattro famiglie, scelti sul problema: dal dimensionamento di un impianto al bilancio delle emissioni di una filiera.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="mailto:alessandro.neri@unimore.it?subject=Richiesta%20di%20contatto">Scrivimi un'email<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#passi">Vedi i quattro passi</a></div>
+      </div>
+      <dl class="hero__facts">
+        <div><dt>Famiglie</dt><dd>Progettare, simulare, decidere, misurare</dd></div>
+        <div><dt>Metodi</dt><dd>18, dal MILP alla LCA</dd></div>
+        <div><dt>Ricerca</dt><dd>Dal 2018</dd></div>
+      </dl>
+    </div></div>
+  </section>
+
+  <section class="section" id="passi" aria-labelledby="passi-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="passi-h">4 passi dal problema alla decisione</h2></div>
+      <div class="zig">
+      <div class="zig__row">
+        <div class="zig__text">
+          <span class="zig__num" aria-hidden="true">01</span>
+          <h3>Progettare</h3>
+          <p>Cerco la configurazione migliore tra molte possibili, nel rispetto dei vincoli tecnici ed economici.</p>
+        </div>
+        <figure class="zig__visual viz">
+              <svg class="anim pareto" viewBox="0 0 360 240" role="img" aria-label="Tra molte soluzioni emergono le migliori, che formano un fronte di compromesso tra costo ed emissioni; una viene scelta.">
+                <path class="axis" d="M40 20V200H340"/>
+                <text class="lbl" x="338" y="222" text-anchor="end">Costo</text>
+                <text class="lbl" x="16" y="110" text-anchor="middle" transform="rotate(-90 16 110)">Emissioni</text>
+                <circle class="dom" cx="130" cy="70" r="5"/><circle class="dom" cx="180" cy="90" r="5"/><circle class="dom" cx="240" cy="120" r="5"/>
+                <circle class="dom" cx="290" cy="100" r="5"/><circle class="dom" cx="220" cy="150" r="5"/><circle class="dom" cx="160" cy="130" r="5"/>
+                <circle class="dom" cx="310" cy="150" r="5"/><circle class="dom" cx="110" cy="95" r="5"/><circle class="dom" cx="260" cy="75" r="5"/>
+                <path class="front-line" d="M60 50L75 100L100 135L140 160L200 177L300 186"/>
+                <circle class="front" cx="60" cy="50" r="5.5"/><circle class="front" cx="75" cy="100" r="5.5"/><circle class="front" cx="100" cy="135" r="5.5"/>
+                <circle class="front" cx="140" cy="160" r="5.5"/><circle class="front" cx="200" cy="177" r="5.5"/><circle class="front" cx="300" cy="186" r="5.5"/>
+                <circle class="pick" cx="140" cy="160" r="12"/>
+                <text class="lbl-b pick-c" x="158" y="150">scelta</text>
+              </svg>
+              <button class="loop-pause" type="button" data-own aria-pressed="false" aria-label="Pausa"></button>
+        </figure>
+      </div>
+      <div class="zig__row zig__row--flip">
+        <div class="zig__text">
+          <span class="zig__num" aria-hidden="true">02</span>
+          <h3>Simulare</h3>
+          <p>Riproduco impianti e filiere per vedere come si comportano nel tempo, prima di cambiare qualcosa.</p>
+        </div>
+        <figure class="zig__visual viz">
+              <svg class="anim sim" viewBox="0 0 360 240" role="img" aria-label="Un modello a stock e flussi: i prodotti passano da ingresso a uso a fine vita e in parte tornano indietro; sotto, tre scenari che evolvono nel tempo.">
+                <path class="loop" d="M302 24C302 0 58 0 58 24"/>
+                <text class="lbl" x="180" y="19" text-anchor="middle">riciclo</text>
+                <rect class="stock" x="14" y="24" width="88" height="44" rx="6"/><text class="lbl-b" x="58" y="51" text-anchor="middle">Ingresso</text>
+                <rect class="stock" x="136" y="24" width="88" height="44" rx="6"/><text class="lbl-b" x="180" y="51" text-anchor="middle">In uso</text>
+                <rect class="stock" x="258" y="24" width="88" height="44" rx="6"/><text class="lbl-b" x="302" y="51" text-anchor="middle">Fine vita</text>
+                <line class="pipe" x1="102" y1="46" x2="134" y2="46"/><line class="pipe" x1="224" y1="46" x2="256" y2="46"/>
+                <circle class="part q1" cx="96" cy="46" r="3.5"/><circle class="part q2" cx="96" cy="46" r="3.5"/><circle class="part q3" cx="96" cy="46" r="3.5"/>
+                <circle class="part q1" cx="218" cy="46" r="3.5"/><circle class="part q2" cx="218" cy="46" r="3.5"/><circle class="part q3" cx="218" cy="46" r="3.5"/>
+                <path class="axis" d="M40 110V215H340"/>
+                <text class="lbl" x="338" y="232" text-anchor="end">tempo</text>
+                <path class="curve c1" d="M40 205C120 198 200 165 326 140"/>
+                <path class="curve c2" d="M40 205C120 203 220 190 326 180"/>
+                <path class="curve c3" d="M40 205C100 190 190 125 326 102"/>
+                <text class="lbl" x="330" y="144">A</text><text class="lbl" x="330" y="184">B</text><text class="lbl" x="330" y="106">C</text>
+              </svg>
+              <button class="loop-pause" type="button" data-own aria-pressed="false" aria-label="Pausa"></button>
+        </figure>
+      </div>
+      <div class="zig__row">
+        <div class="zig__text">
+          <span class="zig__num" aria-hidden="true">03</span>
+          <h3>Decidere</h3>
+          <p>Metto in fila le alternative con criteri espliciti: se cambiano le priorità, si vede subito come cambia la classifica.</p>
+        </div>
+        <figure class="zig__visual viz">
+              <svg class="anim mcda" viewBox="0 0 360 240" role="img" aria-label="Tre opzioni con un punteggio; quando cambiano i pesi dei criteri, la classifica si riordina.">
+                <text class="lbl" x="14" y="40">Pesi dei criteri</text>
+                <rect class="w w1" x="180" y="24" width="24" height="46" rx="3"/>
+                <rect class="w w2" x="230" y="24" width="24" height="46" rx="3"/>
+                <rect class="w" x="280" y="42" width="24" height="28" rx="3"/>
+                <text class="lbl" x="192" y="88" text-anchor="middle">Costo</text>
+                <text class="lbl" x="242" y="88" text-anchor="middle">Ambiente</text>
+                <text class="lbl" x="292" y="88" text-anchor="middle">Rischio</text>
+                <rect class="first" x="4" y="101" width="350" height="36" rx="8"/>
+                <g class="row-a"><text class="lbl-b" x="14" y="124">Opzione A</text><rect class="track" x="94" y="108" width="240" height="22" rx="4"/><rect class="bar bar-a" x="94" y="108" width="240" height="22" rx="4"/></g>
+                <g class="row-b"><text class="lbl-b" x="14" y="166">Opzione B</text><rect class="track" x="94" y="150" width="240" height="22" rx="4"/><rect class="bar bar-b" x="94" y="150" width="240" height="22" rx="4"/></g>
+                <g class="row-c"><text class="lbl-b" x="14" y="208">Opzione C</text><rect class="track" x="94" y="192" width="240" height="22" rx="4"/><rect class="bar bar-c" x="94" y="192" width="240" height="22" rx="4"/></g>
+              </svg>
+              <button class="loop-pause" type="button" data-own aria-pressed="false" aria-label="Pausa"></button>
+        </figure>
+      </div>
+      <div class="zig__row zig__row--flip">
+        <div class="zig__text">
+          <span class="zig__num" aria-hidden="true">04</span>
+          <h3>Misurare</h3>
+          <p>Quantifico flussi di materia ed energia, emissioni e perdite, per sapere dove intervenire e dimostrare i risultati.</p>
+        </div>
+        <figure class="zig__visual viz">
+              <svg class="anim sankey" viewBox="0 0 360 240" role="img" aria-label="Flussi di materia ed energia dalle materie prime alla produzione, all'uso e al fine vita; una parte esce come emissioni e una parte torna in produzione con il riciclo.">
+                <path class="band" d="M34 110H122" stroke-width="60"/><path class="band" d="M134 118H222" stroke-width="48"/><path class="band" d="M234 118H322" stroke-width="48"/>
+                <path class="flowline" d="M34 110H122"/><path class="flowline" d="M134 118H222"/><path class="flowline" d="M234 118H322"/>
+                <path class="loss" d="M134 84C160 44 200 32 250 32"/>
+                <text class="lbl" x="256" y="36">Emissioni</text>
+                <path class="back" d="M328 150C328 212 128 212 128 150"/>
+                <text class="lbl" x="228" y="230" text-anchor="middle">Riciclo</text>
+                <rect class="nd" x="22" y="80" width="12" height="60" rx="2"/><rect class="nd" x="122" y="80" width="12" height="70" rx="2"/>
+                <rect class="nd" x="222" y="94" width="12" height="48" rx="2"/><rect class="nd" x="322" y="94" width="12" height="56" rx="2"/>
+                <text class="lbl-b" x="8" y="72">Materie prime</text>
+                <text class="lbl-b" x="128" y="172" text-anchor="middle">Produzione</text>
+                <text class="lbl-b" x="228" y="86" text-anchor="middle">Uso</text>
+                <text class="lbl-b" x="352" y="86" text-anchor="end">Fine vita</text>
+              </svg>
+              <button class="loop-pause" type="button" data-own aria-pressed="false" aria-label="Pausa"></button>
+        </figure>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="progettare" aria-labelledby="progettare-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="progettare-h">Metodi per progettare e simulare</h2></div>
+      <ul class="entries">
+        <li><h3>MILP</h3><p>Un modello matematico che sceglie tra decisioni sì/no e quantità continue.</p><p class="k">Serve a dimensionare impianti, reti e flussi al costo minimo.</p></li>
+        <li><h3>Ottimizzazione multi-obiettivo</h3><p>Cerca le soluzioni migliori quando costo ed emissioni sono in conflitto.</p><p class="k">Serve a mostrare i compromessi e sceglierne uno.</p></li>
+        <li><h3>Analisi tecnico-economica</h3><p>Stima di investimento, costi di esercizio e ricavi di un progetto.</p><p class="k">Serve a capire se e quando un investimento si ripaga.</p></li>
+        <li><h3>Supply chain e logistica inversa</h3><p>Disegno della rete di siti, trasporti e flussi di ritorno dei prodotti.</p><p class="k">Serve a ridurre chilometri e recuperare valore dal fine vita.</p></li>
+        <li><h3>Cross-docking</h3><p>Flussi di magazzino organizzati senza stoccaggio intermedio.</p><p class="k">Serve ad accorciare tempi e costi di movimentazione.</p></li>
+        <li><h3>Remanufacturing</h3><p>Rigenerazione di componenti usati fino a riportarli come nuovi.</p><p class="k">Serve ad allungare la vita dei prodotti, per esempio delle batterie.</p></li>
+        <li><h3>System Dynamics</h3><p>Un modello di stock e flussi con ritardi e retroazioni.</p><p class="k">Serve a prevedere come evolvono mercati e filiere negli anni.</p></li>
+        <li><h3>Simulazione di impianto</h3><p>Un impianto riprodotto con i suoi vincoli, in AnyLogic o MATLAB/Simulink.</p><p class="k">Serve a verificare capacità e consumi prima di costruire.</p></li>
+        <li><h3>Analisi di scenario</h3><p>Lo stesso modello fatto girare sotto ipotesi diverse.</p><p class="k">Serve a capire quali fattori contano di più.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="decidere" aria-labelledby="decidere-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="decidere-h">Metodi per decidere e misurare</h2></div>
+      <ul class="entries">
+        <li><h3>Best-Worst Method</h3><p>Pesa i criteri confrontandoli con il più e il meno importante, anche in versione bayesiana.</p><p class="k">Serve a ottenere pesi coerenti tra più decisori.</p></li>
+        <li><h3>TOPSIS e AHP</h3><p>Classifiche delle alternative per distanza dall'ideale o per confronti a coppie.</p><p class="k">Servono a ordinare tecnologie o fornitori in modo trasparente.</p></li>
+        <li><h3>GIS-MCDM</h3><p>Analisi multicriterio applicata alle mappe, con QGIS.</p><p class="k">Serve a trovare i siti più adatti per un impianto.</p></li>
+        <li><h3>Machine learning</h3><p>Modelli, come gli alberi decisionali, che imparano regole dai dati storici.</p><p class="k">Serve a rendere esplicite le regole di decisione.</p></li>
+        <li><h3>LCA</h3><p>Valutazione degli impatti ambientali lungo tutto il ciclo di vita.</p><p class="k">Serve a confrontare prodotti, processi o scenari.</p></li>
+        <li><h3>Carbon footprint e Scope 3</h3><p>Emissioni di gas serra di un'organizzazione o di un prodotto, filiera inclusa.</p><p class="k">Serve a rendicontare e a trovare le leve di riduzione.</p></li>
+        <li><h3>Flussi di materia ed energia</h3><p>Bilancio di ciò che entra, esce e si perde in un sistema.</p><p class="k">Serve a trovare sprechi e scambi possibili tra aziende.</p></li>
+        <li><h3>Valutazione ergonomica RULA</h3><p>Punteggio del rischio posturale degli arti superiori, anche con sensori.</p><p class="k">Serve a migliorare le postazioni di assemblaggio.</p></li>
+        <li><h3>DLT e passaporto digitale</h3><p>Registri condivisi e smart contract per i dati di filiera e di prodotto.</p><p class="k">Serve a tracciare emissioni e materiali, come chiede il passaporto batteria UE.</p></li>
+      </ul>
+    </div>
+  </section>

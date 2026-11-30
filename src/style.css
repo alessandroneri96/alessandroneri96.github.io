@@ -1,0 +1,231 @@
+/* Page CSS on top of the taste-skill system (assets/kit). Only what sits inside a visual, and the
+   layout of the publication lists. The animated SVGs are the client's own choice (see HANDOFF). */
+
+/* ---------- visual frames ---------- */
+.viz { display: grid; place-items: center; width: 100%; height: 100%; padding: var(--s-6); background: var(--surface); border-radius: var(--r-lg); }
+.viz > svg { width: 100%; height: auto; max-height: 100%; }
+.hero--split .hero__media.viz { padding: var(--s-6); }
+.card--open > .panel.viz { --p-h: 180px; height: var(--p-h); padding: var(--s-4); }
+.card--open > .panel.panel--photo { --p-h: 180px; height: var(--p-h); padding: 0; overflow: hidden; }
+.card--open > .panel.panel--photo > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.mo-pc__visual.viz, .mo-pc__visuals .viz { aspect-ratio: 3 / 2; height: auto; }
+
+/* ---------- tools row (real icons) ---------- */
+.tools { list-style: none; margin: var(--s-7) 0 0; padding: 0; row-gap: var(--s-4); }
+.tools li { display: inline-flex; align-items: center; gap: var(--s-3); font-weight: 500; }
+.tools .ic { width: 28px; height: 28px; object-fit: contain; }
+
+/* ---------- method entries ---------- */
+.entries { display: grid; gap: var(--s-5) var(--gutter); grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
+.entries > li { display: grid; gap: var(--s-1); align-content: start; padding-top: var(--s-4); border-top: 1px solid var(--line); }
+.entries h3 { font: 500 var(--t-card)/1.3 var(--font-text); letter-spacing: -0.01em; margin: 0; }
+.entries p { margin: 0; font-size: var(--t-body); }
+.entries .k { color: var(--ink); font-style: italic; }
+@media (max-width: 1023px) { .entries { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px) { .entries { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- publications ---------- */
+.pubs { list-style: none; margin: 0; padding: 0; }
+.pubs > li { padding-block: var(--s-2); border-bottom: 1px solid var(--line); font-size: var(--t-body); line-height: 1.5; }
+.pubs > li:first-child { padding-top: 0; }
+.pubs .t { font-weight: 500; color: var(--ink); }
+.pubs i { color: var(--muted); font-style: normal; }
+
+/* ---------- timeline ---------- */
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline > li { display: grid; grid-template-columns: 9.5ch minmax(0, 1fr); gap: var(--s-4); padding-block: var(--s-3); border-bottom: 1px solid var(--line); }
+.timeline > li:first-child { padding-top: 0; }
+.timeline .y { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ============ ANIMATED SVGs (the client's request) ============
+   The base state of every element is the readable still; motion runs only when the visitor
+   has not asked for reduced motion. Colours from the dealt palette. */
+.anim text { font-family: var(--font-text); }
+.anim .lbl { font-size: 12px; fill: var(--muted); }
+.anim .lbl-b { font-size: 13px; font-weight: 500; fill: var(--ink); }
+.anim .axis { stroke: color-mix(in oklab, var(--ink) 35%, var(--surface)); stroke-width: 1.5; fill: none; }
+
+/* home: the path of an investment */
+.proc .ring { fill: none; stroke: color-mix(in oklab, var(--ink) 25%, var(--surface)); stroke-width: 2; stroke-dasharray: 3 6; }
+.proc .node rect { fill: var(--bg); stroke: color-mix(in oklab, var(--muted) 60%, var(--surface)); stroke-width: 1.5; }
+.proc .node text { font-size: 13px; font-weight: 500; fill: var(--ink); text-anchor: middle; }
+.proc .node.mine rect { fill: color-mix(in oklab, var(--ink) 12%, var(--bg)); stroke: var(--ink); stroke-width: 2; }
+.proc .dot { fill: var(--ink); }
+.proc .dot-halo { fill: var(--ink); opacity: .16; }
+.proc .orbit { transform-origin: 220px 200px; }
+.proc .center-t { font-size: 12px; fill: var(--muted); text-anchor: middle; }
+.proc .verb { font-size: 17px; font-weight: 500; text-anchor: middle; opacity: 0; fill: var(--ink); }
+.proc .verb.co { fill: var(--muted); font-size: 15px; }
+.proc .verb-static { font-size: 15px; font-weight: 500; fill: var(--ink); text-anchor: middle; }
+.proc .key-co { fill: var(--bg); stroke: color-mix(in oklab, var(--muted) 60%, var(--surface)); stroke-width: 1.5; }
+.proc .key-me { fill: color-mix(in oklab, var(--ink) 12%, var(--bg)); stroke: var(--ink); stroke-width: 2; }
+
+/* design: Pareto front */
+.pareto .dom { fill: color-mix(in oklab, var(--muted) 45%, var(--surface)); opacity: .5; }
+.pareto .front { fill: var(--ink); }
+.pareto .front-line { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 310; stroke-dashoffset: 0; }
+.pareto .pick { fill: none; stroke: var(--ink); stroke-width: 3; transform-box: fill-box; transform-origin: center; }
+.pareto .pick-c { fill: var(--ink); transform-box: fill-box; transform-origin: center; }
+/* simulate */
+.sim .stock { fill: var(--bg); stroke: var(--ink); stroke-width: 1.5; }
+.sim .pipe { stroke: var(--ink); stroke-width: 2; }
+.sim .part { fill: var(--ink); }
+.sim .loop { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 5 6; }
+.sim .curve { fill: none; stroke-width: 2.5; stroke-dasharray: 340; stroke-dashoffset: 0; }
+.sim .c1 { stroke: var(--ink); }
+.sim .c2 { stroke: color-mix(in oklab, var(--muted) 55%, var(--surface)); }
+.sim .c3 { stroke: var(--muted); stroke-dasharray: 6 5; }
+/* decide */
+.mcda .bar { transform-box: fill-box; transform-origin: left center; }
+.mcda .bar-a { fill: var(--ink); transform: scaleX(.9); }
+.mcda .bar-b { fill: color-mix(in oklab, var(--muted) 55%, var(--surface)); transform: scaleX(.66); }
+.mcda .bar-c { fill: var(--muted); transform: scaleX(.45); }
+.mcda .track { fill: var(--bg); }
+.mcda .w { fill: color-mix(in oklab, var(--muted) 45%, var(--surface)); transform-box: fill-box; transform-origin: center bottom; }
+.mcda .w2 { transform: scaleY(.35); }
+.mcda .first { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 4; }
+/* measure: Sankey */
+.sankey .nd { fill: var(--ink); }
+.sankey .band { fill: none; stroke: var(--ink); opacity: .12; }
+.sankey .flowline { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 6 12; opacity: .65; }
+.sankey .loss { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 4 6; }
+.sankey .back { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 6 10; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .proc .orbit { animation: orbit 12s linear infinite; }
+  .proc .verb-static { display: none; }
+  .proc .verb { animation: verb 12s linear infinite both; }
+  .proc .node.mine rect { animation: lit 12s linear infinite both; }
+  .proc .d0 { animation-delay: 0s; } .proc .d2 { animation-delay: 2s; } .proc .d4 { animation-delay: 4s; }
+  .proc .d6 { animation-delay: 6s; } .proc .d8 { animation-delay: 8s; } .proc .d10 { animation-delay: 10s; }
+  .proc .node.mine rect.d2 { animation-delay: 2s; } .proc .node.mine rect.d4 { animation-delay: 4s; }
+  .proc .node.mine rect.d6 { animation-delay: 6s; } .proc .node.mine rect.d10 { animation-delay: 10s; }
+  .pareto .dom { animation: dom 8s ease-in-out infinite; }
+  .pareto .front { animation: front 8s ease-in-out infinite; }
+  .pareto .front-line { animation: frontline 8s ease-in-out infinite; }
+  .pareto .pick, .pareto .pick-c { animation: pick 8s ease-in-out infinite; }
+  .sim .part { animation: part 2.4s linear infinite; }
+  .sim .part.q2 { animation-delay: -.8s; } .sim .part.q3 { animation-delay: -1.6s; }
+  .sim .loop { animation: dash 1.6s linear infinite; }
+  .sim .curve { animation: curve 8s ease-in-out infinite; }
+  .sim .c2 { animation-delay: .5s; } .sim .c3 { animation-delay: 1s; }
+  .mcda .row-a { animation: rowA 8s ease-in-out infinite; }
+  .mcda .row-b { animation: rowB 8s ease-in-out infinite; }
+  .mcda .row-c { animation: rowC 8s ease-in-out infinite; }
+  .mcda .bar-a { animation: barA 8s ease-in-out infinite; }
+  .mcda .bar-b { animation: barB 8s ease-in-out infinite; }
+  .mcda .bar-c { animation: barC 8s ease-in-out infinite; }
+  .mcda .w1 { animation: w1 8s ease-in-out infinite; }
+  .mcda .w2 { animation: w2 8s ease-in-out infinite; }
+  .sankey .flowline { animation: dash 1.4s linear infinite; }
+  .sankey .loss { animation: dash 1.8s linear infinite; }
+  .sankey .back { animation: dash 1.6s linear infinite; }
+}
+@keyframes orbit { to { transform: rotate(360deg); } }
+@keyframes verb { 0% { opacity: 0 } 3%, 13% { opacity: 1 } 16.5%, 100% { opacity: 0 } }
+@keyframes lit { 0% { stroke-width: 2 } 3%, 13% { stroke-width: 4; fill: color-mix(in oklab, var(--ink) 28%, var(--bg)) } 16.5%, 100% { stroke-width: 2 } }
+@keyframes dom { 0%, 30% { opacity: 1 } 45%, 92% { opacity: .35 } 100% { opacity: 1 } }
+@keyframes front { 0%, 30% { opacity: 0 } 42%, 92% { opacity: 1 } 100% { opacity: 0 } }
+@keyframes frontline { 0%, 35% { stroke-dashoffset: 310 } 58%, 92% { stroke-dashoffset: 0 } 100% { stroke-dashoffset: 310 } }
+@keyframes pick { 0%, 62% { opacity: 0; transform: scale(.4) } 70% { opacity: 1; transform: scale(1.25) } 76%, 90% { opacity: 1; transform: scale(1) } 96%, 100% { opacity: 0 } }
+@keyframes part { 0% { transform: translateX(0); opacity: 0 } 15% { opacity: 1 } 85% { opacity: 1 } 100% { transform: translateX(44px); opacity: 0 } }
+@keyframes dash { to { stroke-dashoffset: -32 } }
+@keyframes curve { 0% { stroke-dashoffset: 340 } 40%, 90% { stroke-dashoffset: 0 } 100% { stroke-dashoffset: 340 } }
+@keyframes rowA { 0%, 40% { transform: translateY(0) } 55%, 90% { transform: translateY(42px) } 100% { transform: translateY(0) } }
+@keyframes rowB { 0%, 40% { transform: translateY(0) } 55%, 90% { transform: translateY(42px) } 100% { transform: translateY(0) } }
+@keyframes rowC { 0%, 40% { transform: translateY(0) } 55%, 90% { transform: translateY(-84px) } 100% { transform: translateY(0) } }
+@keyframes barA { 0%, 40% { transform: scaleX(.9) } 55%, 90% { transform: scaleX(.68) } 100% { transform: scaleX(.9) } }
+@keyframes barB { 0%, 40% { transform: scaleX(.66) } 55%, 90% { transform: scaleX(.45) } 100% { transform: scaleX(.66) } }
+@keyframes barC { 0%, 40% { transform: scaleX(.45) } 55%, 90% { transform: scaleX(.92) } 100% { transform: scaleX(.45) } }
+@keyframes w1 { 0%, 40% { transform: scaleY(1) } 55%, 90% { transform: scaleY(.35) } 100% { transform: scaleY(1) } }
+@keyframes w2 { 0%, 40% { transform: scaleY(.35) } 55%, 90% { transform: scaleY(1) } 100% { transform: scaleY(.35) } }
+
+/* still copies of the visuals inside linked cards: nothing loops on a card */
+.anim.still, .anim.still * { animation: none !important; }
+
+/* the page's own loops pause from their button (src/pause.js) */
+.viz { position: relative; }
+.viz.is-paused .anim, .viz.is-paused .anim * { animation-play-state: paused !important; }
+/* the three linked cards stack at tablet width: two screens there */
+.footer__col a { overflow-wrap: anywhere; }
+@media (max-width: 359px) { .nav .nav__bar > .nav__actions { display: none; } .nav .nav__bar > .nav__toggle { margin-left: auto; } }
+/* a phone: the language word stays in the footer, so the bar keeps the menu button inside 320px */
+@media (max-width: 639px) { .nav__actions > .nav__link { display: none; } }
+
+/* tablet: the footer links two by two, so every row ends on the right line */
+@media (min-width: 640px) and (max-width: 1023px) { .closing__links .grid > * { grid-column: span 6; } }
+
+.pub-head { font: 500 var(--t-card)/1.3 var(--font-text); letter-spacing: -0.01em; margin: var(--s-6) 0 var(--s-4); }
+.group > .pub-head:first-child { margin-top: 0; }
+.rows .t-small { grid-column: 1; margin: 0; }
+.measure-wide { max-width: 980px; }
+@media (max-width: 639px) { .tools > li { grid-column: span 6; } }
+
+/* ===== The client's choice (30/11/2026): sections closer together, each as tall as its content ======
+   This replaces the kit's one-section-per-screen heights (system.css), which on shorter laptop screens
+   pushed content over the next section and left large empty bands. */
+main > :is(section, .section):not([data-moment="pinned-chapters"]):not(.hero), footer.closing {
+  height: auto !important; min-height: 0 !important;
+  padding-top: var(--s-8); padding-bottom: var(--s-6);
+}
+main > :is(section, .section) > :is(.wrap, .container), footer.closing > .wrap { height: auto; }
+main > :is(section, .section):is(.g2, .g2m) > .wrap, footer.closing:is(.g2, .g2m) > .wrap {
+  display: flex !important; flex-direction: column; grid-template-rows: none !important; row-gap: var(--s-8) !important;
+}
+footer.closing > .wrap { display: flex; flex-direction: column; gap: var(--s-8); }
+main > .hero { height: auto !important; min-height: 0 !important; padding-bottom: var(--s-7); }
+main > .hero > .wrap { height: auto; }
+.hero--statement .hero__facts { margin-top: var(--s-7); }
+/* the home ring: a square frame, never taller than 520px */
+.hero--split:not(.hero--portrait) .hero__media.viz { height: auto; aspect-ratio: 1 / 1; max-height: 520px; padding: var(--s-5); }
+.hero--split:not(.hero--portrait) .hero__grid { align-items: center; }
+/* the portrait on About: as tall as the words beside it, 4:5, on the right line */
+.hero--portrait .hero__grid { align-items: stretch; }
+.hero--portrait .hero__media { position: relative; height: auto; min-height: 0; background: none; overflow: visible; border-radius: 0; }
+.hero--portrait .hero__media > img { position: absolute; top: 0; right: 0; height: 100%; width: auto; max-width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-lg); }
+@media (max-width: 1023px) {
+  .hero--split:not(.hero--portrait) .hero__media.viz { flex: none; width: 100%; max-width: 520px; }
+  .hero--portrait .hero__media { flex: none; }
+  .hero--portrait .hero__media > img { position: static; width: min(100%, 300px); height: auto; }
+}
+@media (max-width: 639px) {
+  main > :is(section, .section):not([data-moment="pinned-chapters"]):not(.hero), footer.closing { padding-top: var(--s-7); padding-bottom: var(--s-6); }
+  main > .hero { padding-bottom: var(--s-6); }
+}
+/* the four page cards: two by two on a tablet, one column on a phone */
+@media (min-width: 640px) and (max-width: 1023px) { #pagine .grid > .card, #pages .grid > .card { grid-column: span 6; } }
+
+/* the statement: a large line, not a poster */
+.statement .mo-wh__text { font-size: clamp(24px, 1.2vw + 14px, 34px); line-height: 1.3; max-width: 40ch; }
+/* linked cards: the picture at the foot, so the four pictures share one line */
+#pagine .card--open, #pages .card--open { display: flex; flex-direction: column; }
+#pagine .card--open > .panel, #pages .card--open > .panel { margin-top: auto; }
+#pagine .card--open > p, #pages .card--open > p { margin-bottom: var(--s-5); }
+
+.t-lead + .t-lead { margin-top: var(--s-5); }
+
+/* ===== Methods: a zig-zag of the four steps (the client's choice) ===== */
+.zig { display: grid; gap: var(--s-8); }
+.zig__row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+.zig__text { grid-column: 1 / span 5; display: grid; gap: var(--s-3); }
+.zig__visual { grid-column: 7 / span 6; margin: 0; aspect-ratio: 3 / 2; height: auto; }
+.zig__row--flip .zig__text { grid-column: 8 / span 5; grid-row: 1; }
+.zig__row--flip .zig__visual { grid-column: 1 / span 6; grid-row: 1; }
+.zig__num { font: 400 clamp(56px, 4vw + 24px, 96px)/1 var(--font-display); letter-spacing: var(--display-tracking); color: var(--ink); }
+.zig__text h3 { font: 400 var(--t-h3, 28px)/1.2 var(--font-display); margin: 0; }
+.zig__text p { margin: 0; font-size: var(--t-lead); line-height: 1.5; }
+@media (max-width: 1023px) {
+  .zig { gap: var(--s-7); }
+  .zig__row, .zig__row--flip { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-5); }
+  .zig__text, .zig__row--flip .zig__text, .zig__visual, .zig__row--flip .zig__visual { grid-column: 1; grid-row: auto; }
+  .zig__visual { width: 100%; max-width: 560px; }
+}
+/* ===== About: interests and teaching ===== */
+.interests { row-gap: var(--s-6); }
+.interest { display: grid; gap: var(--s-3); align-content: start; padding-top: var(--s-4); border-top: 2px solid var(--ink); }
+.interest h3 { font: 400 var(--t-h3, 28px)/1.2 var(--font-display); margin: 0; }
+.interest p { margin: 0; }
+.interests__note { margin-top: var(--s-7); max-width: 62ch; }
+.docenza__more { margin-top: var(--s-5); }
+.rows__name .link { font-weight: 500; }
+@media (min-width: 640px) and (max-width: 1023px) { .interests > .interest { grid-column: span 12; } }
