@@ -42,14 +42,13 @@
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="../assets/kit/moments/moments.js">
 <link rel="modulepreload" href="../assets/kit/moments/lib.js">
-<link rel="modulepreload" href="../assets/kit/moments/word-highlight/moment.js">
 </head>
 <body>
 <!-- type: service (site-kind other)
      deal: hero split, palette oxblood-grey (the oxblood echoes the institutional red of the University of Modena and Reggio Emilia),
      type newsreader (hanken failed hero-lines), nav nav-centre (dealt nav-mega, rideal: no photograph for its picture card), close close-word head row
      without the name (dealt close-photo, no photograph), footer footer-columns, rhythm space, buttons tonal, mark initial
-     moments: word-highlight (Home, how I work); Methods: zig-zag asked by the client in place of pinned-chapters
+     moments: none (client asked to remove the statement); Methods: zig-zag asked by the client in place of pinned-chapters
      looping SVG animations: the client's explicit request -->
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
@@ -73,15 +72,29 @@
 
 <main id="top">
 
-  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
-        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>18 publications, 2 ERDF projects in Emilia-Romagna</p>
-        <h1 id="hero-h">Quantitative models for industry</h1>
-        <p class="hero__lead">Optimisation, simulation and multi-criteria analysis for companies and public bodies deciding on plants and supply chains. Applied research since 2018.</p>
+  <section class="hero intro" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="grid intro__grid">
+      <div class="intro__text span-6">
+        <h1 id="hero-h">Alessandro Neri</h1>
+        <p class="hero__lead">Industrial engineering researcher at the University of Modena and Reggio Emilia. I build quantitative models that help companies and public bodies decide on plants, energy and supply chains.</p>
+          <ul class="profiles" aria-label="Profiles">
+            <li><a href="https://www.linkedin.com/in/alessandroneri0904/" rel="noopener"><img src="../assets/icons/linkedin.svg" alt="" width="24" height="24">LinkedIn</a></li>
+            <li><a href="https://scholar.google.com/citations?user=-JgTmFQAAAAJ&amp;hl=en" rel="noopener"><img src="../assets/icons/googlescholar.svg" alt="" width="24" height="24">Google Scholar</a></li>
+            <li><a href="https://orcid.org/0000-0003-0333-1182" rel="noopener"><img src="../assets/icons/orcid.svg" alt="" width="24" height="24">ORCID</a></li>
+          </ul>
+      </div>
+      <figure class="intro__photo span-5 start-8"><img src="../assets/presentazione.webp" alt="Alessandro Neri at a working table" width="480" height="600" fetchpriority="high" data-source="client" data-subject="portrait at work"></figure>
+    </div></div>
+  </section>
+
+  <section class="section models" id="models" aria-labelledby="models-h">
+    <div class="wrap"><div class="grid models__grid">
+      <div class="span-5">
+        <h2 id="models-h">Quantitative models for industry</h2>
+        <p class="t-lead">Optimisation, simulation and multi-criteria analysis for companies and public bodies deciding on plants and supply chains. Applied research since 2018.</p>
         <div class="btn-row"><a class="btn btn--primary" href="mailto:alessandro.neri@unimore.it?subject=Contact%20request">Send me an email<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="methods.html">See the methods</a></div>
       </div>
-      <div class="hero__media viz span-6 start-7">
+      <div class="models__visual viz span-6 start-7">
         <svg class="anim proc" viewBox="0 0 440 440" role="img" aria-labelledby="proc-t proc-d">
           <title id="proc-t">The path of a company investment, and the phases where I step in</title>
           <desc id="proc-d">Six phases in a cycle: need, data, feasibility, decision, implementation, monitoring. I step in at four: I measure the data, design and simulate feasibility, support the choice and measure the results. Need and implementation stay with the company.</desc>
@@ -109,22 +122,12 @@
     </div></div>
   </section>
 
-  <section class="section statement" id="how-i-work" data-moment="word-highlight" aria-label="How I work">
-    <div class="wrap">
-      <p class="t-label">How I work</p>
-      <p class="mo-wh__text">When energy, materials and costs are tied together, a plant decision is better made with a model: I build it, check it with you and hand over <strong>the numbers to choose by</strong>.</p>
-    </div>
-  </section>
-
   <section class="section" id="pages" aria-labelledby="pages-h">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="pages-h">The 4 pages of the site</h2>
-        <p>The methods, the projects with companies and public bodies, the publications and my path in research and teaching.</p>
-      </div>
+      <div class="section-head"><h2 id="pages-h" class="pages__lead">The methods, the projects with companies and public bodies, the publications and my path in research and teaching.</h2></div>
       <div class="grid">
         <a class="card card--open card--link span-3" href="methods.html">
-          <h3>Read the 18 methods</h3>
+          <h3>Read the methods</h3>
           <p>Design, simulate, decide, measure: what each one is and what it is for.</p>
           <div class="panel viz">
             <svg class="anim pareto still" viewBox="0 0 360 240" role="img" aria-label="A trade-off front between cost and emissions, with the chosen solution.">
@@ -137,8 +140,8 @@
           </div>
         </a>
         <a class="card card--open card--link span-3" href="projects.html">
-          <h3>See the 3 applied projects</h3>
-          <p>SACER, SO FAN SO FER and the study for Geovest with Atersir.</p>
+          <h3>See the applied projects</h3>
+          <p>Energy communities, plants and waste management: applied research with companies and public bodies.</p>
           <div class="panel viz">
             <svg class="anim sankey still" viewBox="0 0 360 240" role="img" aria-label="Material and energy flows from raw materials to end of life, with part of them returning to production.">
               <path class="band" d="M34 110H122" stroke-width="60"/><path class="band" d="M134 118H222" stroke-width="48"/><path class="band" d="M234 118H322" stroke-width="48"/>
@@ -149,7 +152,7 @@
           </div>
         </a>
         <a class="card card--open card--link span-3" href="publications.html">
-          <h3>Read the 18 publications</h3>
+          <h3>Read the publications</h3>
           <p>Journal articles and conference papers, with DOI links.</p>
           <div class="panel viz">
             <svg class="anim mcda still" viewBox="0 0 360 240" role="img" aria-label="A ranking of three options with criteria weights.">
@@ -161,8 +164,8 @@
           </div>
         </a>
         <a class="card card--open card--link span-3" href="about.html">
-          <h3>Read background, teaching and 5 awards</h3>
-          <p>Researcher at the En&amp;Tech Centre, adjunct professor, PhD from the University of Bologna.</p>
+          <h3>Read about me</h3>
+          <p>Researcher, adjunct professor, consultant.</p>
           <div class="panel panel--photo"><img src="../assets/ritratto.webp" alt="Portrait of Alessandro Neri" width="1200" height="1500" loading="lazy" data-source="client" data-subject="portrait"></div>
         </a>
       </div>
